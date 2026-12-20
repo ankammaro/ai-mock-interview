@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: preppulse-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,https://*.vercel.app
+      - key: ENABLE_LOCAL_WHISPER
+        value: "false"

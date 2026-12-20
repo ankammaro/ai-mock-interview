@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & env
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Runtime DB & user uploads (seeded fresh on cloud startup)
+*.db
+*.sqlite3
+backend/uploads/resumes/*
+backend/uploads/audio/*
+!backend/uploads/resumes/.gitkeep
+!backend/uploads/audio/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
